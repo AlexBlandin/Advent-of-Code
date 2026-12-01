@@ -1,12 +1,12 @@
 [project]
 name = "Advent-of-Code-Python"
-description = "Mixture of good and terrible Python solutions, often one-liners and obtuse on purpose"
 version = "2025"
+description = "Mixture of good and terrible Python solutions, often one-liners and obtuse on purpose"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-keywords = []
 authors = [{ name = "AlexBlandin" }]
+keywords = []
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Programming Language :: Python",
@@ -17,17 +17,17 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-  "pandas",
   "attrs",
   "cattrs",
-  "tqdm",
-  "requests",
-  "whenever",
   "markdownify",
+  "pandas",
+  "requests",
+  "tqdm",
+  "whenever",
 ]
 
-[project.optional-dependencies]
-dev = ["ruff"]
+[dependency-groups]
+dev = ["ruff", "ty", "zuban"]
 
 [tool.ruff]
 indent-width = 2
@@ -37,27 +37,27 @@ line-length = 120
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-  "PLR2004", # it's advent, magic numbers will happen
-  "B905",    # don't fuss over zip()
+  "PLR2004",  # it's advent, magic numbers will happen
+  "B905",  # don't fuss over zip()
   "E402",
   "D",
   "ANN",
   "C90",
   "INP",
-  "ERA",     # code comments actually help
-  "TD003",   # not using github to track todo/issues
-  "S311",    # I know when to use secrets
-  "T20",     # print is good, actually 
-  "D202",    # a little vertical separation can be nice
-  "W191",    # ruff format
-  "E111",    # ruff format
-  "E114",    # ruff format
-  "E117",    # ruff format
-  "E203",    # ruff format
-  "D206",    # ruff format
-  "D212",    # ruff format
-  "D300",    # ruff format
-  "Q",       # ruff format
+  "ERA",  # code comments actually help
+  "TD003",  # not using github to track todo/issues
+  "S311",  # I know when to use secrets
+  "T20",  # print is good, actually
+  "D202",  # a little vertical separation can be nice
+  "W191",  # ruff format
+  "E111",  # ruff format
+  "E114",  # ruff format
+  "E117",  # ruff format
+  "E203",  # ruff format
+  "D206",  # ruff format
+  "D212",  # ruff format
+  "D300",  # ruff format
+  "Q",  # ruff format
   "COM812",  # ruff format
   "COM819",  # ruff format
   "ISC001",  # ruff format

@@ -74,9 +74,9 @@ if Path.cwd().absolute() == Path(__file__).parent.absolute():
   if advent_dir.is_dir():
     os.chdir(advent_dir)
 
-now = whenever.SystemDateTime.now()
-for year in trange(2024, now.year + 1, desc="year", ncols=120):
-  cd = Path(f"advent{year}")
+now = whenever.ZonedDateTime.now_in_system_tz()
+for year in trange(2025, now.year + 1, desc="year", ncols=120):
+  cd = Path(f"python/advent{year}")
   cd.mkdir(exist_ok=True)
   for day in trange(
     1,

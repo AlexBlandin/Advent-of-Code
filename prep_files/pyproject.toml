@@ -18,8 +18,8 @@ classifiers = [
 ]
 dependencies = ["tqdm", "requests", "whenever", "markdownify"]
 
-[project.optional-dependencies]
-dev = ["ruff"]
+[dependency-groups]
+dev = ["ruff", "ty", "zuban"]
 
 [tool.ruff]
 indent-width = 2

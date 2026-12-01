@@ -34,7 +34,7 @@ for x, y in symbols:
   for xy in [(x + i, y + j) for i in (1, 0, -1) for j in (1, 0, -1)]:
     if num := num_starts.get(xy):
       keep.add(num)
-      if (nums := maybe_gear.get((x, y), None)) is not None:
+      if (nums := maybe_gear.get((x, y))) is not None:
         nums.add(num)
 
 print(

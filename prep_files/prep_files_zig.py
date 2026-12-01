@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import UTC, datetime  # noqa: D100
 from pathlib import Path
 
 fmt_day = """const std = @import("std");
@@ -13,19 +13,23 @@ const input: []const u8 = @embedFile("day{day}.txt");
 fn day{day}(str: []const u8, allocator: mem.Allocator) !Sol {
     _ = allocator;
     _ = str;
+
+    return .{};
 }
 
-pub fn main() !void {
-    var arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
-    defer arena.deinit();
+pub fn main(init: std.process.Init) !void {
+    const io = init.io;
+    var arena = init.arena;
+    // var gpa = init.gpa;
     const allocator = arena.allocator();
 
-    print("Input: {s}\\n", .{input});
+    try std.Io.File.stdout().writeStreamingAll(init.io, "Input:\\n");
+    print("{s}\\n", .{input});
 
-    const start = std.time.nanoTimestamp();
+    const start = std.Io.Clock.now(.real, io);
     const sol = try day{day}(input, allocator);
-    const end = std.time.nanoTimestamp();
-    const elapsed = end - start;
+    const end = std.Io.Clock.now(.real, io);
+    const elapsed = end.nanoseconds - start.nanoseconds;
 
     print("Solutions: {} {}\\n", sol);
     print("Elapsed: {}ns", .{elapsed});
@@ -46,13 +50,13 @@ test "answers" {
 
 fmt_all = """"""
 
-for year in range(2015, date.today().year + 1):
-  dir = Path(__file__).parent / "src" / str(year)
-  if not dir.exists():
-    dir.mkdir(exist_ok=True)
-  for day in range(1, 26):
-    zig = dir / f"day{day}.zig"
-    data = dir / f"day{day}.txt"
+for year in range(2015, datetime.now(tz=UTC).date().year + 1):
+  d = Path(__file__).parent.parent / "zig" / "src" / str(year)
+  if not d.exists():
+    d.mkdir(exist_ok=True)
+  for day in range(1, (25 if year < 2025 else 12) + 1):  # noqa: PLR2004
+    zig = d / f"day{day}.zig"
+    data = d / f"day{day}.txt"
     zig.touch()
     data.touch()
     if zig.read_text().strip() == "":

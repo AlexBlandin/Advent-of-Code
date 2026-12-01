@@ -39,5 +39,5 @@ sightlines = [
 
 print(
   sum(0 in vis for vis, _ in sightlines),
-  max(prod(v if v else d for v, d in zip(vs, ds, strict=True)) for vs, ds in sightlines),
+  max(prod(v or d for v, d in zip(vs, ds, strict=True)) for vs, ds in sightlines),
 )
