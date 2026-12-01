@@ -9,6 +9,9 @@ const ArrayList = std.ArrayList;
 
 const Sol = struct { p1: i32 = 0, p2: i32 = 0 }; // change to []u8 if needed
 const input: []const u8 = @embedFile("day{day}.txt");
+const example =
+    \\\\
+;
 
 fn day{day}(str: []const u8, allocator: mem.Allocator) !Sol {
     _ = allocator;
@@ -23,28 +26,33 @@ pub fn main(init: std.process.Init) !void {
     // var gpa = init.gpa;
     const allocator = arena.allocator();
 
-    try std.Io.File.stdout().writeStreamingAll(init.io, "Input:\\n");
-    print("{s}\\n", .{input});
+    try std.Io.File.stdout().writeStreamingAll(init.io, "Example:\\n");
+    print("{s}\\n", .{example});
+    // try std.Io.File.stdout().writeStreamingAll(init.io, "Input:\\n");
+    // print("{s}\\n", .{input});
 
     const start = std.Io.Clock.now(.real, io);
-    const sol = try day{day}(input, allocator);
+    const sol = try day{day}(example, allocator);
+    // const sol = try day{day}(input, allocator);
     const end = std.Io.Clock.now(.real, io);
     const elapsed = end.nanoseconds - start.nanoseconds;
 
     print("Solutions: {} {}\\n", sol);
-    print("Elapsed: {}ns", .{elapsed});
+    print("Elapsed: {}ns\\n", .{elapsed});
 }
 
 const test_alloc = std.testing.allocator;
 
 test "examples" {
-    try expect((try day{day}("abc", test_alloc)).p1 != 0);
-    try expect((try day{day}("abc", test_alloc)).p2 != 0);
+    const sol = try day{day}(example, test_alloc);
+    try expect(sol.p1 != 0);
+    try expect(sol.p2 != 0);
 }
 
 test "answers" {
-    try expect((try day{day}(input, test_alloc)).p1 != 0);
-    try expect((try day{day}(input, test_alloc)).p2 != 0);
+    const sol = try day{day}(input, test_alloc);
+    try expect(sol.p1 != 0);
+    try expect(sol.p2 != 0);
 }
 """
 
