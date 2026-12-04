@@ -75,12 +75,14 @@ if Path.cwd().absolute() == Path(__file__).parent.absolute():
     os.chdir(advent_dir)
 
 now = whenever.ZonedDateTime.now_in_system_tz()
-for year in trange(2025, now.year + 1, desc="year", ncols=120):
+for year in trange(2026, now.year + 1, desc="year", ncols=120):
   cd = Path(f"python/advent{year}")
   cd.mkdir(exist_ok=True)
+  max_day = 25 if year < 2025 else 12  # noqa: PLR2004
   for day in trange(
     1,
-    (25 if (year, now.month) != (now.year, 12) or now.day > 25 else now.day if now.hour >= 5 else now.day - 1) + 1,  # noqa: PLR2004
+    (max_day if (year, now.month) != (now.year, 12) or now.day > max_day else now.day if now.hour >= 5 else now.day - 1)  # noqa: PLR2004
+    + 1,
     desc="day",
     leave=False,
   ):

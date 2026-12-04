@@ -31,8 +31,34 @@ const example =
 ;
 
 fn day1(str: []const u8, allocator: mem.Allocator) !Sol {
-    _ = allocator;
-    _ = str;
+    var iter = std.mem.tokenizeScalar(u8, str, '\n'); // or std.mem.splitScalar(u8, str, '\n');
+    var entries = std.array_hash_map.Auto(i32, i32).empty;
+    defer entries.deinit(allocator);
+
+    while (iter.next()) |line| {
+        const num = try std.fmt.parseInt(i32, line, 10);
+        const val = entries.get(num);
+        try entries.put(allocator, num, (val orelse 0) + 1);
+    }
+
+    var pairs = entries.iterator();
+    const top: [3][2]i32 = @splat(@splat(0));
+    var hi: i32 = 0;
+    var lo: i32 = 0;
+    while (pairs.next()) |pair| {
+        const k = pair.key_ptr.*;
+        const v = pair.value_ptr.*;
+        print("{}: {}\n", .{ k, v });
+        if (v > lo) {
+            top[0];
+            top[1];
+            top[2];
+        }
+    }
+
+    for (top, 0..) |kv, i| {
+        print("top {}: {} {}\n", .{ i + 1, kv[0], kv[1] });
+    }
 
     return .{};
 }
